@@ -68,7 +68,7 @@ nav h2 {
   border-bottom: 1px dotted #cccccc;
 }
 
-section {
+main {
   margin-left: 16em;
   margin-right: 2em;
   text-align: justify;
@@ -91,7 +91,7 @@ ol li {
   font-size: 90%;
 }
 
-section p,
+main p,
 form {
   font-size: 90%;
   line-height: 1.6em;

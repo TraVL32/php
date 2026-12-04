@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-require_once 'inc/lib.inc.php';
-require_once 'inc/data.inc.php';
+require_once __DIR__ . '/inc/lib.inc.php';
+require_once __DIR__ . '/inc/data.inc.php';
 
 $hour = (int) getdate()['hours'];
 if ($hour >= 6 && $hour < 12) {
@@ -14,70 +14,38 @@ if ($hour >= 6 && $hour < 12) {
 } else {
 	$welcome = 'Доброй ночи';
 }
-
-
-$title = 'Сайт нашей школы';
-$header = "$welcome, Гость!";
 $id = is_string($_GET['id'] ?? null) ? strtolower(strip_tags(trim($_GET['id']))) : '';
-switch ($id) {
-	case 'about':
-		$title = 'О сайте';
-		$header = 'О нашем сайте';
-		break;
-	case 'contact':
-		$title = 'Контакты';
-		$header = 'Обратная связь';
-		break;
-	case 'table':
-		$title = 'Таблица умножения';
-		$header = 'Таблица умножения';
-		break;
-	case 'calc':
-		$title = 'Он-лайн калькулятор';
-		$header = 'Калькулятор';
-		break;
-}
+[$title, $heading, $view] = match ($id) {
+	'about' => ['О сайте', 'О нашем сайте', 'about.inc.php'],
+	'contact' => ['Контакты', 'Обратная связь', 'contact.inc.php'],
+	'table' => ['Таблица умножения', 'Таблица умножения', 'table.inc.php'],
+	'calc' => ['Онлайн-калькулятор', 'Калькулятор', 'calculator.inc.php'],
+	default => ['Сайт нашей школы', "$welcome, Гость!", 'index.inc.php'],
+};
+$formAction = 'index.php?id=' . $id;
 ?>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 	<meta charset="UTF-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title><?= $title ?></title>
 	<link rel="stylesheet" href="style.css">
 </head>
 <body>
 	<header>
-		<?php require 'inc/top.inc.php'; ?>
+		<?php require __DIR__ . '/inc/top.inc.php'; ?>
 	</header>
 
-	<section>
-		<h1><?= $header ?></h1>
-		<?php
-		switch ($id) {
-			case 'about':
-				include 'about.php';
-				break;
-			case 'contact':
-				include 'contact.php';
-				break;
-			case 'table':
-				include 'table.php';
-				break;
-			case 'calc':
-				include 'calc.php';
-				break;
-			default:
-				include 'inc/index.inc.php';
-		}
-		?>
-	</section>
 	<nav>
-		<?php require 'inc/menu.inc.php'; ?>
+		<?php require __DIR__ . '/inc/menu.inc.php'; ?>
 	</nav>
+	<main>
+		<h1><?= $heading ?></h1>
+		<?php require __DIR__ . '/inc/' . $view; ?>
+	</main>
 	<footer>
-		<?php require 'inc/bottom.inc.php'; ?>
+		<?php require __DIR__ . '/inc/bottom.inc.php'; ?>
 	</footer>
 </body>
 </html>

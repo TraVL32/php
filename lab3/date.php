@@ -2,15 +2,24 @@
 declare(strict_types=1);
 
 
-$now = time();
-$birthday = mktime(0, 0, 0, 1, 1, 2005);
-$hour = (int) getdate($now)['hours'];
+$timezone = new DateTimeZone('Europe/Moscow');
+$now = new DateTimeImmutable('now', $timezone);
+$birthDate = new DateTimeImmutable('2006-03-23', $timezone);
+$birthday = $birthDate->setDate(
+	(int) $now->format('Y'),
+	(int) $birthDate->format('m'),
+	(int) $birthDate->format('d')
+);
+$isBirthday = $now->format('m-d') === $birthDate->format('m-d');
+if ($birthday < $now && !$isBirthday) {
+	$birthday = $birthday->modify('+1 year');
+}
+$hour = (int) $now->format('G');
 ?>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 	<meta charset="UTF-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Использование функций даты и времени</title>
 </head>
@@ -42,13 +51,12 @@ $formatter = new IntlDateFormatter(
 );
 echo $formatter->format($now) . '<br>';
 
-$diff = $birthday - $now;
-$days = (int) floor($diff / 86400);
-$hours = (int) floor(($diff % 86400) / 3600);
-$minutes = (int) floor(($diff % 3600) / 60);
-$seconds = $diff % 60;
-
-echo 'До моего дня рождения осталось ' . $days . ' дней, ' . $hours . ' часов, ' . $minutes . ' минут и ' . $seconds . ' секунд';
+if ($isBirthday) {
+	echo 'Сегодня мой день рождения!';
+} else {
+	$remaining = $now->diff($birthday);
+	echo $remaining->format('До моего дня рождения осталось %a дн. %h ч. %i мин. %s сек.');
+}
 ?>
 </body>
 </html>

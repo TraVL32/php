@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 $pageTitles = [
 	'page1.php' => 'Страница 1',
 	'page2.php' => 'Страница 2',

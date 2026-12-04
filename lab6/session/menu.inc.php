@@ -1,3 +1,6 @@
+<?php
+declare(strict_types=1);
+?>
 <h2>Меню</h2>
 <ul>
 	<li><a href="page1.php">Страница 1</a></li>
