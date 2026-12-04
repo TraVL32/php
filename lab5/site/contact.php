@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 // Рабочий e-mail, на который придёт письмо (замени на свой)
-const MAIL_TO = 'your@email.ru';
+const MAIL_TO = 'roman.travl32@gmail.com';
 const MAIL_FROM = 'admin@center.ogu';
 
 $sent = null;
