@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 namespace App\Classes;
 
+/**
+ * Пользователь с дополнительной ролью, которая выводится вместе с именем и логином.
+ */
 class SuperUser extends User
 {
 	public function __construct(

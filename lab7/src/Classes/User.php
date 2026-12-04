@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 namespace App\Classes;
 
+/**
+ * Пользователь с именем, логином и закрытым паролем.
+ */
 class User
 {
 	public function __construct(
