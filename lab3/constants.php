@@ -1,33 +1,22 @@
 <?php
 declare(strict_types=1);
 
-$constants = get_defined_constants(true);
-$total = 0;
+$constants = get_defined_constants();
+ksort($constants);
 ?>
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-	<meta charset="utf-8">
-	<title>Константы PHP</title>
-	<style>
-		table { border-collapse: collapse; }
-		th, td { border: 1px solid #000; padding: 6px 10px; }
-	</style>
+    <meta charset="UTF-8">
+    <title>Константы PHP</title>
 </head>
 <body>
-	<h1>Константы PHP</h1>
-<?php
-foreach ($constants as $category => $items) {
-	echo '<h2>' . htmlspecialchars((string) $category) . '</h2>';
-	echo '<table>';
-	foreach ($items as $name => $value) {
-		$total++;
-		echo '<tr><td>' . htmlspecialchars($name) . '</td><td><pre>' . htmlspecialchars(print_r($value, true)) . '</pre></td></tr>';
-	}
-	echo '</table>';
-}
-
-echo '<p>Всего констант: ' . $total . '</p>';
-?>
+    <h1>Константы PHP</h1>
+    <dl>
+        <?php foreach ($constants as $name => $value): ?>
+            <dt><code><?= htmlspecialchars($name) ?></code></dt>
+            <dd><code><?= htmlspecialchars(var_export($value, true)) ?></code></dd>
+        <?php endforeach; ?>
+    </dl>
 </body>
 </html>

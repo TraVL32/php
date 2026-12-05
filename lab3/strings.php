@@ -1,48 +1,42 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Проверяет сложность пароля.
- *
- * @param string $password Пароль
- * @return bool true - пароль достаточно сложный, false - недостаточно
- */
-function isStrongPassword(string $password): bool
-{
-	return (bool) preg_match('/[A-Z]/', $password)
-		&& (bool) preg_match('/[a-z]/', $password)
-		&& (bool) preg_match('/\d/', $password)
-		&& mb_strlen($password) >= 8;
-}
-
-
 $login = ' User ';
 $password = 'megaP@ssw0rd';
 $name = 'иван';
 $email = 'ivan@petrov.ru';
 $code = '<?=$login?>';
+
+/**
+ * Проверяет длину пароля и наличие заглавной, строчной латинской буквы и цифры.
+ *
+ * @param string $password Пароль для проверки.
+ * @return bool Соответствует ли пароль требованиям.
+ */
+function isStrongPassword(string $password): bool
+{
+    return mb_strlen($password, 'UTF-8') >= 8
+        && preg_match('/[A-Z]/', $password) === 1
+        && preg_match('/[a-z]/', $password) === 1
+        && preg_match('/[0-9]/', $password) === 1;
+}
+
+$login = strtolower(trim($login));
+$firstLetter = mb_substr($name, 0, 1, 'UTF-8');
+$name = mb_strtoupper($firstLetter, 'UTF-8') . mb_substr($name, 1, null, 'UTF-8');
+$validEmail = filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
 ?>
 <!doctype html>
-<html>
+<html lang="ru">
 <head>
-	<meta charset="utf-8">
-	<title>Использование функций обработки строк</title>
+    <meta charset="utf-8">
+    <title>Использование функций обработки строк</title>
 </head>
 <body>
-	<h1>Использование функций обработки строк</h1>
-<?php
-
-$login = mb_strtolower(trim($login));
-echo 'Логин: ' . $login . '<br>';
-
-echo 'Пароль сложный: ' . (isStrongPassword($password) ? 'да' : 'нет') . '<br>';
-
-$name = mb_strtoupper(mb_substr($name, 0, 1)) . mb_substr($name, 1);
-echo 'Имя: ' . $name . '<br>';
-
-echo 'Email корректный: ' . (filter_var($email, FILTER_VALIDATE_EMAIL) !== false ? 'да' : 'нет') . '<br>';
-
-echo 'Код: ' . htmlspecialchars($code) . '<br>';
-?>
+    <p>Логин: <?= htmlspecialchars($login) ?></p>
+    <p>Пароль: <?= isStrongPassword($password) ? 'соответствует требованиям' : 'не соответствует требованиям' ?></p>
+    <p>Имя: <?= htmlspecialchars($name) ?></p>
+    <p>E-mail: <?= htmlspecialchars($email) ?> — <?= $validEmail ? 'корректный' : 'некорректный' ?></p>
+    <p>Код: <code><?= htmlspecialchars($code) ?></code></p>
 </body>
 </html>
